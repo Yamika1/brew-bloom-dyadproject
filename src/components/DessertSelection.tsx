@@ -2,7 +2,23 @@ import { ArrowLeft, ArrowRight, Plus } from "lucide-react";
 
 type Dessert = { name: string; flavor: string; price: number; category: string; image: string };
 type SummaryItem = { name: string; detail: string; price: number; qty: number };
-const image = (dessertName: string, index: number) => `https://loremflickr.com/700/420/${encodeURIComponent(dessertName)},dessert?lock=${index}`;
+const photos = [
+  "photo-1499636136210-6f4ee915583e",
+  "photo-1578985545062-69928b1d9587",
+  "photo-1571877227200-a0d98ea607e9",
+  "photo-1533134242443-d4fd215305ad",
+  "photo-1606313564200-e75d5e30476c",
+  "photo-1562007908-17c67e878c41",
+  "photo-1486427944299-d1955d23e34d",
+  "photo-1501446529957-6226bd447c46",
+  "photo-1569864358642-9d1684040f43",
+  "photo-1551024506-0bccd828d307"
+];
+const image = (dessertName: string, _index?: number) => {
+  const name = dessertName.toLowerCase();
+  const index = name.includes("cookie") ? 0 : name.includes("cake") ? 1 : name.includes("tiramisu") ? 2 : name.includes("cheesecake") ? 3 : name.includes("brownie") ? 4 : name.includes("pie") ? 5 : name.includes("cupcake") ? 6 : name.includes("ice cream") ? 7 : name.includes("macaron") ? 8 : 9;
+  return `https://images.unsplash.com/${photos[index]}?auto=format&fit=crop&w=700&q=85`;
+};
 const desserts: Dessert[] = [
   { name: "Chocolate Chip Cookie", flavor: "Classic baked cookie", price: 2.75, category: "Cookies", image: image("chocolate chip cookie", 1) },
   ...["Chocolate", "Vanilla", "Carrot", "Red Velvet", "Lemon"].map((flavor, i) => ({ name: `${flavor} Cake`, flavor: "Slice", price: [5.25, 4.75, 5, 5.25, 4.75][i], category: "Cakes", image: image(`${flavor} cake slice`, i + 2) })),
