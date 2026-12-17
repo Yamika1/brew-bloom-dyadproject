@@ -2,21 +2,18 @@ import { ArrowLeft, ArrowRight, Plus } from "lucide-react";
 
 type Dessert = { name: string; flavor: string; price: number; category: string; image: string };
 type SummaryItem = { name: string; detail: string; price: number; qty: number };
-const photos = [
-  "photo-1499636136210-6f4ee915583e", "photo-1578985545062-69928b1d9587", "photo-1571877227200-a0d98ea607e9", "photo-1533134242443-d4fd215305ad", "photo-1606313564200-e75d5e30476c", "photo-1562007908-17c67e878c41", "photo-1486427944299-d1955d23e34d", "photo-1501446529957-6226bd447c46", "photo-1569864358642-9d1684040f43", "photo-1551024506-0bccd828d307", "photo-1517701550927-30cf4ba1dba5", "photo-1461023058943-07fcbe16d735", "photo-1572442388796-11668a67e53d", "photo-1578314675249-a6910f80cc4e", "photo-1515823064-d6e0c04616a7", "photo-1570968915860-54d5c301fa9f", "photo-1557006021-b85faa2bc5e2", "photo-1517701604599-bb29b565090c", "photo-1510591509098-f4fdc6d0ff04", "photo-1571934811356-5cc061b6821f", "photo-1509042239860-f550ce710b93", "photo-1461023058943-07fcbe16d735", "photo-1515823064-d6e0c04616a7", "photo-1578314675249-a6910f80cc4e", "photo-1517701604599-bb29b565090c", "photo-1510591509098-f4fdc6d0ff04", "photo-1571934811356-5cc061b6821f", "photo-1509042239860-f550ce710b93", "photo-1572442388796-11668a67e53d", "photo-1557006021-b85faa2bc5e2"
-];
-const image = (index: number) => `https://images.unsplash.com/${photos[index]}?auto=format&fit=crop&w=700&q=85`;
+const image = (dessertName: string, index: number) => `https://loremflickr.com/700/420/${encodeURIComponent(dessertName)},dessert?lock=${index}`;
 const desserts: Dessert[] = [
-  { name: "Chocolate Chip Cookie", flavor: "Classic baked cookie", price: 2.75, category: "Cookies", image: image(0) },
-  ...["Chocolate", "Vanilla", "Carrot", "Red Velvet", "Lemon"].map((flavor, i) => ({ name: `${flavor} Cake`, flavor: "Slice", price: [5.25, 4.75, 5, 5.25, 4.75][i], category: "Cakes", image: image(1) })),
-  { name: "Tiramisu", flavor: "Espresso-soaked, cocoa-dusted", price: 6.25, category: "Tiramisu", image: image(2) },
-  ...["New York", "Strawberry Swirl", "Chocolate", "Lemon Blueberry"].map((flavor, i) => ({ name: `${flavor} Cheesecake`, flavor: "Slice", price: [5.75, 6, 6, 6][i], category: "Cheesecake", image: image(3) })),
-  { name: "Fudgy Brownie", flavor: "Dark chocolate, sea salt", price: 3.5, category: "Brownies", image: image(4) },
-  { name: "Apple Pie", flavor: "Warm spiced apple, flaky crust", price: 5.25, category: "Pies", image: image(5) },
-  ...["Vanilla Bean", "Chocolate Fudge", "Red Velvet", "Lemon Raspberry"].map((flavor, i) => ({ name: `${flavor} Cupcake`, flavor: "Single cupcake", price: [3.5, 3.75, 3.75, 3.75][i], category: "Cupcakes", image: image(6) })),
-  ...["Vanilla Bean", "Chocolate", "Strawberry", "Salted Caramel"].map((flavor, i) => ({ name: `${flavor} Ice Cream`, flavor: "Two scoops", price: 4.5, category: "Ice cream", image: image(7) })),
-  ...["Raspberry", "Pistachio", "Lemon", "Chocolate"].map((flavor, i) => ({ name: `${flavor} Macaron`, flavor: "Single macaron", price: 2.25, category: "Macarons", image: image(8) })),
-  ...["Glazed", "Chocolate Sprinkle", "Cinnamon Sugar", "Maple"].map((flavor, i) => ({ name: `${flavor} Doughnut`, flavor: "Freshly made", price: 3.25, category: "Doughnuts", image: image(9) }))
+  { name: "Chocolate Chip Cookie", flavor: "Classic baked cookie", price: 2.75, category: "Cookies", image: image("chocolate chip cookie", 1) },
+  ...["Chocolate", "Vanilla", "Carrot", "Red Velvet", "Lemon"].map((flavor, i) => ({ name: `${flavor} Cake`, flavor: "Slice", price: [5.25, 4.75, 5, 5.25, 4.75][i], category: "Cakes", image: image(`${flavor} cake slice`, i + 2) })),
+  { name: "Tiramisu", flavor: "Espresso-soaked, cocoa-dusted", price: 6.25, category: "Tiramisu", image: image("tiramisu dessert", 7) },
+  ...["New York", "Strawberry Swirl", "Chocolate", "Lemon Blueberry"].map((flavor, i) => ({ name: `${flavor} Cheesecake`, flavor: "Slice", price: [5.75, 6, 6, 6][i], category: "Cheesecake", image: image(`${flavor} cheesecake slice`, i + 8) })),
+  { name: "Fudgy Brownie", flavor: "Dark chocolate, sea salt", price: 3.5, category: "Brownies", image: image("fudgy chocolate brownie", 12) },
+  { name: "Apple Pie", flavor: "Warm spiced apple, flaky crust", price: 5.25, category: "Pies", image: image("apple pie dessert", 13) },
+  ...["Vanilla Bean", "Chocolate Fudge", "Red Velvet", "Lemon Raspberry"].map((flavor, i) => ({ name: `${flavor} Cupcake`, flavor: "Single cupcake", price: [3.5, 3.75, 3.75, 3.75][i], category: "Cupcakes", image: image(`${flavor} cupcake`, i + 14) })),
+  ...["Vanilla Bean", "Chocolate", "Strawberry", "Salted Caramel"].map((flavor, i) => ({ name: `${flavor} Ice Cream`, flavor: "Two scoops", price: 4.5, category: "Ice cream", image: image(`${flavor} ice cream scoops`, i + 18) })),
+  ...["Raspberry", "Pistachio", "Lemon", "Chocolate"].map((flavor, i) => ({ name: `${flavor} Macaron`, flavor: "Single macaron", price: 2.25, category: "Macarons", image: image(`${flavor} macaron`, i + 22) })),
+  ...["Glazed", "Chocolate Sprinkle", "Cinnamon Sugar", "Maple"].map((flavor, i) => ({ name: `${flavor} Doughnut`, flavor: "Freshly made", price: 3.25, category: "Doughnuts", image: image(`${flavor} doughnut`, i + 26) }))
 ];
 
 export type { Dessert };
