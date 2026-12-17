@@ -12,11 +12,13 @@ const photos = [
   "photo-1486427944299-d1955d23e34d",
   "photo-1501446529957-6226bd447c46",
   "photo-1569864358642-9d1684040f43",
-  "photo-1551024506-0bccd828d307"
+  "photo-1551024506-0bccd828d307",
+  "photo-1555507036-ab1f4038808a",
+  "photo-1607958996333-41aef7caefaa"
 ];
 const image = (dessertName: string, _index?: number) => {
   const name = dessertName.toLowerCase();
-  const index = name.includes("cookie") ? 0 : name.includes("cake") ? 1 : name.includes("tiramisu") ? 2 : name.includes("cheesecake") ? 3 : name.includes("brownie") ? 4 : name.includes("pie") ? 5 : name.includes("cupcake") ? 6 : name.includes("ice cream") ? 7 : name.includes("macaron") ? 8 : 9;
+  const index = name.includes("cookie") ? 0 : name.includes("cake") ? 1 : name.includes("tiramisu") ? 2 : name.includes("cheesecake") ? 3 : name.includes("brownie") ? 4 : name.includes("pie") ? 5 : name.includes("cupcake") ? 6 : name.includes("ice cream") ? 7 : name.includes("macaron") ? 8 : name.includes("croissant") ? 10 : name.includes("muffin") ? 11 : 9;
   return `https://images.unsplash.com/${photos[index]}?auto=format&fit=crop&w=700&q=85`;
 };
 const desserts: Dessert[] = [
@@ -29,6 +31,9 @@ const desserts: Dessert[] = [
   ...["Vanilla Bean", "Chocolate Fudge", "Red Velvet", "Lemon Raspberry"].map((flavor, i) => ({ name: `${flavor} Cupcake`, flavor: "Single cupcake", price: [3.5, 3.75, 3.75, 3.75][i], category: "Cupcakes", image: image(`${flavor} cupcake`, i + 14) })),
   ...["Vanilla Bean", "Chocolate", "Strawberry", "Salted Caramel"].map((flavor, i) => ({ name: `${flavor} Ice Cream`, flavor: "Two scoops", price: 4.5, category: "Ice cream", image: image(`${flavor} ice cream scoops`, i + 18) })),
   ...["Raspberry", "Pistachio", "Lemon", "Chocolate"].map((flavor, i) => ({ name: `${flavor} Macaron`, flavor: "Single macaron", price: 2.25, category: "Macarons", image: image(`${flavor} macaron`, i + 22) })),
+  { name: "Butter Croissant", flavor: "Flaky, all-butter pastry", price: 3.75, category: "Bakery", image: image("butter croissant", 30) },
+  { name: "Blueberry Muffin", flavor: "Soft muffin with juicy blueberries", price: 3.5, category: "Bakery", image: image("blueberry muffin", 31) },
+  { name: "Chocolate Chip Muffin", flavor: "Chocolate chips in a tender bakery muffin", price: 3.75, category: "Bakery", image: image("chocolate chip muffin", 32) },
   ...["Glazed", "Chocolate Sprinkle", "Cinnamon Sugar", "Maple"].map((flavor, i) => ({ name: `${flavor} Doughnut`, flavor: "Freshly made", price: 3.25, category: "Doughnuts", image: image(`${flavor} doughnut`, i + 26) }))
 ];
 
